@@ -185,12 +185,18 @@ export default function App() {
     >
       <div className="grain-overlay" aria-hidden="true" />
       <main>
-        <nav aria-label="Sleeping arrangements" className="relative z-10 bg-[#232F26] px-4 py-3 text-center text-[#F7F5F0]">
+        <nav aria-label="Site links" className="relative z-10 grid grid-cols-[1fr_auto] items-center gap-4 bg-[#232F26] px-4 py-3 text-[#F7F5F0] sm:grid-cols-[1fr_auto_1fr] sm:px-8">
           <a
-            className="inline-block text-sm font-semibold underline underline-offset-4"
+            className="justify-self-start text-sm font-semibold underline underline-offset-4 sm:col-start-2 sm:justify-self-center"
             href={process.env.PUBLIC_URL + "/sleeping-arrangements/"}
           >
             Sleeping Arrangements (Beds &amp; Bedding)
+          </a>
+          <a
+            href="https://admin.thesweetmagnoliastays.com/admin"
+            className="justify-self-end text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Admin
           </a>
         </nav>
         <Hero />

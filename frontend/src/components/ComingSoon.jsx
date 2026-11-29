@@ -30,26 +30,6 @@ export default function ComingSoon() {
           <MagnoliaMark className="h-12 w-12 text-[#C4A484]" />
         </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mt-10 text-[11px] uppercase tracking-[0.4em] text-[#C4A484]"
-        >
-          Coming Soon
-        </motion.p>
-
-        <h2
-          data-testid="coming-soon-notice"
-          className="mt-6 font-display text-4xl tracking-tight sm:text-5xl lg:text-6xl"
-        >
-          <MaskedLineInView delay={0.2}>Direct Booking</MaskedLineInView>
-          <MaskedLineInView delay={0.35}>
-            <span className="italic text-[#C4A484]">&amp;</span> Resident Portal
-          </MaskedLineInView>
-        </h2>
-
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}

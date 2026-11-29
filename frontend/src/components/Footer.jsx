@@ -8,15 +8,12 @@ export default function Footer() {
       <span className="font-display text-sm normal-case italic tracking-normal">
         Stay awhile. Feel at home.
       </span>
-      <div className="flex items-center gap-4">
-        <span>Coming Soon</span>
-        <a
-          href="https://admin.thesweetmagnoliastays.com/admin"
-          className="underline underline-offset-4 hover:text-[#1A1B1A]"
-        >
-          Admin
-        </a>
-      </div>
+      <a
+        href="https://admin.thesweetmagnoliastays.com/admin"
+        className="underline underline-offset-4 hover:text-[#1A1B1A]"
+      >
+        Admin
+      </a>
     </footer>
   );
 }
