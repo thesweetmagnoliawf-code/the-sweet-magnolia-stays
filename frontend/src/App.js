@@ -101,7 +101,7 @@ function PropertyReviews({ name, reviews }) {
             aria-hidden={reviewIndex !== index}
           >
             <p className="leading-relaxed">{summary}</p>
-            <p className="mt-2 text-sm font-medium">{guest} · Airbnb review summary</p>
+            <p className="mt-2 text-sm font-medium">{guest}</p>
           </div>
         ))}
       </div>
