@@ -143,8 +143,8 @@ function PropertyCards() {
               <PropertyReviews name={name} reviews={reviews} />
               <p className="mb-2 flex-1 leading-relaxed">{description}</p>
               {booking && (
-                <a className="rounded-full bg-[#232F26] px-5 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#38483C]" href={process.env.PUBLIC_URL + booking}>
-                  Check direct booking for {name}
+                <a className="rounded-full bg-[#B42330] px-5 py-3 text-sm font-semibold text-white hover:bg-[#931B26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B42330]" href={process.env.PUBLIC_URL + booking} aria-label={`Book now for ${name}`}>
+                  Book now
                 </a>
               )}
               <a className="py-2 text-sm font-semibold underline underline-offset-4" href={process.env.PUBLIC_URL + guide}>
