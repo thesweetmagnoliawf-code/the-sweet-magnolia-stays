@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Lenis from "lenis";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Manifesto from "@/components/Manifesto";
@@ -47,7 +46,6 @@ const properties = [
     reviews: wakeForestReviews,
     booking: "/wake-forest/",
     guide: "/wake-forest/sleeping-arrangement/",
-    airbnb: "https://www.airbnb.com/rooms/1746080455304621391",
   },
   {
     name: "Raleigh/Cary",
@@ -57,11 +55,10 @@ const properties = [
     reviews: raleighReviews,
     booking: "/raleigh/",
     guide: "/raleigh/sleeping-arrangement/",
-    airbnb: "https://www.airbnb.com/rooms/1810285332142315408",
   },
 ];
 
-function PropertyReviews({ name, reviews, airbnb }) {
+function PropertyReviews({ name, reviews }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -116,9 +113,6 @@ function PropertyReviews({ name, reviews, airbnb }) {
           <button type="button" className={controlClass} onClick={() => setPlaying((current) => !current)} aria-label={`${playing ? "Pause" : "Play"} ${name} reviews`}>{playing ? "Pause" : "Play"}</button>
         </div>
       )}
-      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-        <a className="underline underline-offset-4" href={airbnb}>Read reviews on Airbnb<span className="sr-only"> for {name}</span></a>
-      </div>
     </section>
   );
 }
@@ -133,7 +127,7 @@ function PropertyCards() {
         Choose Your Stay
       </h2>
       <div className="grid gap-6 md:grid-cols-2">
-        {properties.map(({ name, image, alt, description, booking, guide, airbnb, reviews }) => (
+        {properties.map(({ name, image, alt, description, booking, guide, reviews }) => (
           <article key={name} className="flex flex-col overflow-hidden rounded-xl border border-[#232F26]/20 bg-[#FFFDF8]">
             <img
               className="aspect-[3/2] w-full object-cover"
@@ -146,16 +140,11 @@ function PropertyCards() {
             />
             <div className="flex flex-1 flex-col items-start gap-4 p-6 sm:p-8">
               <h3 className="font-display text-3xl font-semibold sm:text-4xl">{name}</h3>
-              <PropertyReviews name={name} reviews={reviews} airbnb={airbnb} />
+              <PropertyReviews name={name} reviews={reviews} />
               <p className="mb-2 flex-1 leading-relaxed">{description}</p>
               {booking && (
                 <a className="rounded-full bg-[#232F26] px-5 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#38483C]" href={process.env.PUBLIC_URL + booking}>
                   Check direct booking for {name}
-                </a>
-              )}
-              {airbnb && (
-                <a className="rounded-full bg-[#232F26] px-5 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#38483C]" href={airbnb}>
-                  Book {name} on Airbnb
                 </a>
               )}
               <a className="py-2 text-sm font-semibold underline underline-offset-4" href={process.env.PUBLIC_URL + guide}>
@@ -171,20 +160,6 @@ function PropertyCards() {
 }
 
 export default function App() {
-  useEffect(() => {
-    const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
-    let rafId;
-    const loop = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, []);
-
   return (
     <div
       data-testid="sweet-magnolia-page"
