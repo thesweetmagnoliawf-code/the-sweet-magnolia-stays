@@ -45,6 +45,7 @@ const properties = [
     alt: "Wake Forest Airbnb cover photo",
     description: "Stay in downtown Wake Forest with a dedicated home office, 2 Gig fiber Wi-Fi, and a private garage with Level 2 EV charging.",
     reviews: wakeForestReviews,
+    booking: "/wake-forest/",
     guide: "/wake-forest/sleeping-arrangement/",
     airbnb: "https://www.airbnb.com/rooms/1746080455304621391",
   },
@@ -131,7 +132,7 @@ function PropertyCards() {
         Choose Your Stay
       </h2>
       <div className="grid gap-6 md:grid-cols-2">
-        {properties.map(({ name, image, alt, description, guide, airbnb, reviews }) => (
+        {properties.map(({ name, image, alt, description, booking, guide, airbnb, reviews }) => (
           <article key={name} className="flex flex-col overflow-hidden rounded-xl border border-[#232F26]/20 bg-[#FFFDF8]">
             <img
               className="aspect-[3/2] w-full object-cover"
@@ -146,6 +147,11 @@ function PropertyCards() {
               <h3 className="font-display text-3xl font-semibold sm:text-4xl">{name}</h3>
               <PropertyReviews name={name} reviews={reviews} airbnb={airbnb} />
               <p className="mb-2 flex-1 leading-relaxed">{description}</p>
+              {booking && (
+                <a className="rounded-full bg-[#232F26] px-5 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#38483C]" href={process.env.PUBLIC_URL + booking}>
+                  Check direct booking for {name}
+                </a>
+              )}
               {airbnb && (
                 <a className="rounded-full bg-[#232F26] px-5 py-3 text-sm font-semibold text-[#F7F5F0] hover:bg-[#38483C]" href={airbnb}>
                   Book {name} on Airbnb
