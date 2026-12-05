@@ -55,6 +55,7 @@ const properties = [
     alt: "Raleigh/Cary Airbnb cover photo",
     description: "Bring the whole group to a four-bedroom home for up to 12 guests, with a game room and Google Fiber near Fenton.",
     reviews: raleighReviews,
+    booking: "/raleigh/",
     guide: "/raleigh/sleeping-arrangement/",
     airbnb: "https://www.airbnb.com/rooms/1810285332142315408",
   },
